@@ -9,7 +9,7 @@ for (let produkt of produkter) {
 
         <div class="produktkort"> 
 
-            <img src="${produkt.bilde}" alt="${produkt.navn}"> 
+            <img class="popuppp" src="${produkt.bilde}" alt="${produkt.navn}"> 
 
             <h2>${produkt.navn}</h2> 
 
@@ -69,13 +69,16 @@ for (let produkt of produkter) {
 //     handlekurv.push(item)
 //     console.log(popupIMG.src)
 // }
+
+
+
 const popup = document.getElementById("popup");
 
 const popupIMG = document.getElementById("popupIMG");
 
 const close = document.querySelector(".close");
 
-document.querySelectorAll(".ContIMG").forEach(img => {
+document.querySelectorAll(".popuppp").forEach(img => {
 
     img.addEventListener("click", () => {
 
