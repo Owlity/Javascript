@@ -245,10 +245,17 @@ h1 {
   border-radius: 4vh;
   transition: 200ms;
 }
-
 #carterhere:hover {
   background-color: #b88429;
 }
+#produktContainer img {
+  transition: 200ms;
+}
+
+#produktContainer img:hover {
+  background-color: #b88429;
+}
+
 
 
 <div id="popup" class="popup"><span class="close">&times;
@@ -311,9 +318,9 @@ h1 {
 
 #popupIMG {
 
-  max-width: 90%;
+  max-width: 40vw;
 
-  max-height: 90vh;
+  max-height: 40vh;
 
 }
 

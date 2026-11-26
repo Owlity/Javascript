@@ -41,27 +41,24 @@
             </div>
         </div>
         <!-- footer -->
-        <!-- <div id="popup" class="popup">
+        <div id="popup" class="popup">
             <div class="pp">
                 <span class="close">&times;</span>
 
                 <img id="popupIMG" src="" alt="Forstørret bilde">
+                <h2>${produkt.navn}</h2>
 
-                <button id="carterhere" onclick="add_item()">Add To Cart</button>
+                <p>${produkt.pris} kr</p>
+
+                <button id="carterhere" class="kjopKnapp" onclick="add_item()" data-id="${produkt.id}">Add To
+                    Cart</button>
             </div>
-        </div> -->
-
-
-
-
-
-        <div id="popup" class="popup">
-
-            <span class="close">&times;</span>
-
-            <img id="popupIMG" src="" alt="Forstørret bilde">
-
         </div>
+
+
+
+
+
         <script src="produkter.js"></script>
         <script src="js.js">    </script>
     </body>

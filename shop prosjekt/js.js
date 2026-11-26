@@ -114,3 +114,21 @@ document.addEventListener("keydown", (event) => {
     }
 
 });
+
+knapper.forEach(knapp => { 
+
+ 
+
+    knapp.addEventListener("click", () => { 
+
+ 
+
+        console.log("Knappen ble trykket"); 
+
+ 
+
+    }); 
+
+ 
+
+}); 
