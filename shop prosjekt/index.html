@@ -19,7 +19,8 @@
                     <!-- Here I used ul li because it is the standard bullet point format. The first line of code is the "first child" -->
                     <li class="nav_1"><a href="index.html">our foods</a></li>
                     <li class="nav_2"><a href="about_us.html">About us</a></li>
-                    <li class="nav_2"><a href="shopping_list.html">shopping list</a></li>
+                    <li class="nav_2"><a href="shopping_list.html">shopping list (<span id="antallKurv">0</span>)</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -46,12 +47,9 @@
                 <span class="close">&times;</span>
 
                 <img id="popupIMG" src="" alt="Forstørret bilde">
-                <h2>${produkt.navn}</h2>
-
-                <p>${produkt.pris} kr</p>
-
-                <button id="carterhere" class="kjopKnapp" onclick="add_item()" data-id="${produkt.id}">Add To
-                    Cart</button>
+                <h2 id="popupNavn"></h2>
+                <p id="popupPris"></p>
+                <button id="carterhere" class="kjopKnapp">Add To Cart</button>
             </div>
         </div>
 

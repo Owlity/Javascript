@@ -1,4 +1,5 @@
 let handlekurv = [];
+const knapper = document.querySelectorAll(".kjopKnapp");
 const container = document.getElementById("produktContainer");
 
 for (let produkt of produkter) {
@@ -7,13 +8,14 @@ for (let produkt of produkter) {
 
     container.innerHTML += ` 
 
-        <div class="produktkort"> 
-
+        <div class="produktkort" data-id="${produkt.id}">
             <img class="popuppp" src="${produkt.bilde}" alt="${produkt.navn}"> 
 
             <h2>${produkt.navn}</h2> 
 
             <p>${produkt.pris} kr</p> 
+
+            
 
         </div> 
 
@@ -84,6 +86,11 @@ document.querySelectorAll(".popuppp").forEach(img => {
 
         popupIMG.src = img.src;
 
+        const kort = img.closest(".produktkort");
+        document.getElementById("carterhere").dataset.id = kort.dataset.id;
+        document.getElementById("popupNavn").textContent = kort.querySelector("h2").textContent;
+        document.getElementById("popupPris").textContent = kort.querySelector("p").textContent;
+
         popup.style.display = "flex";
 
     });
@@ -115,20 +122,24 @@ document.addEventListener("keydown", (event) => {
 
 });
 
-knapper.forEach(knapp => { 
+document.querySelectorAll(".kjopKnapp").forEach(knapp => {
 
- 
+    knapp.addEventListener("click", () => {
 
-    knapp.addEventListener("click", () => { 
+        let id = Number(knapp.dataset.id);
 
- 
+        let valgtProdukt = produkter.find(
+            produkt => produkt.id === id
+        );
 
-        console.log("Knappen ble trykket"); 
+        console.log("Du valgte:", valgtProdukt);
 
- 
+        handlekurv.push(valgtProdukt);
+        oppdaterAntall();
 
-    }); 
+    });
 
- 
-
-}); 
+});
+function oppdaterAntall() {
+    document.getElementById("antallKurv").textContent = handlekurv.length;
+}

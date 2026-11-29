@@ -231,7 +231,7 @@ h1 {
   padding: 2%
 }
 
-#carterhere {
+.kjopKnapp {
   background-color: #e8bd72;
   border: none;
   color: rgb(0, 0, 0);
@@ -245,7 +245,7 @@ h1 {
   border-radius: 4vh;
   transition: 200ms;
 }
-#carterhere:hover {
+.kjopKnapp:hover {
   background-color: #b88429;
 }
 #produktContainer img {
