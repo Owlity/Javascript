@@ -150,6 +150,14 @@ function visHandlekurv() {
     for (let produkt of handlekurv) {
         liste.innerHTML += `<p>${produkt.navn} - ${produkt.pris} kr</p>`;
     }
+
+    let total = 0;
+
+    for (let produkt of handlekurv) {
+        total = total + produkt.pris;
+    }
+
+    document.getElementById("totalPris").textContent = "Totalt: " + total + " kr";
 }
 
 const kurvPopup = document.getElementById("kurvPopup");
