@@ -143,3 +143,23 @@ document.querySelectorAll(".kjopKnapp").forEach(knapp => {
 function oppdaterAntall() {
     document.getElementById("antallKurv").textContent = handlekurv.length;
 }
+function visHandlekurv() {
+    const liste = document.getElementById("kurvListe");
+    liste.innerHTML = "";
+
+    for (let produkt of handlekurv) {
+        liste.innerHTML += `<p>${produkt.navn} - ${produkt.pris} kr</p>`;
+    }
+}
+
+const kurvPopup = document.getElementById("kurvPopup");
+
+document.getElementById("kurvKnapp").addEventListener("click", (event) => {
+    event.preventDefault();
+    visHandlekurv();
+    kurvPopup.style.display = "flex";
+});
+
+document.getElementById("lukkKurv").addEventListener("click", () => {
+    kurvPopup.style.display = "none";
+});

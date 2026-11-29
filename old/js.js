@@ -59,3 +59,37 @@ function resultater(elever){
 }
  
 resultater(elever)
+
+
+
+function visHandlekurv() { 
+
+ 
+
+    const liste = document.getElementById("kurvListe"); 
+
+ 
+
+    liste.innerHTML = ""; 
+
+ 
+
+} 
+
+for (let produkt of handlekurv) { 
+
+ 
+
+    liste.innerHTML += ` 
+
+        <p> 
+
+            ${produkt.navn} - ${produkt.pris} kr 
+
+        </p> 
+
+    `; 
+
+ 
+
+}

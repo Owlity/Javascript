@@ -19,8 +19,7 @@
                     <!-- Here I used ul li because it is the standard bullet point format. The first line of code is the "first child" -->
                     <li class="nav_1"><a href="index.html">our foods</a></li>
                     <li class="nav_2"><a href="about_us.html">About us</a></li>
-                    <li class="nav_2"><a href="shopping_list.html">shopping list (<span id="antallKurv">0</span>)</a>
-                    </li>
+                    <li class="nav_2"><a id="kurvKnapp" href="shopping_list.html">shopping list (<span id="antallKurv">0</span>)</a></li>
                 </ul>
             </div>
         </div>
@@ -42,7 +41,7 @@
             </div>
         </div>
         <!-- footer -->
-        <div id="popup" class="popup">
+        <div id="popup" class="popup1">
             <div class="pp">
                 <span class="close">&times;</span>
 
@@ -53,12 +52,41 @@
             </div>
         </div>
 
+        <div id="kurvPopup" class="popup">
 
+
+
+            <div class="kurvInnhold">
+
+
+
+                <button id="lukkKurv">X</button>
+
+
+
+                <h2>Handlekurv</h2>
+
+
+
+                <div id="kurvListe"></div>
+
+
+
+                <p id="totalPris"></p>
+
+
+
+            </div>
+
+
+
+        </div>
 
 
 
         <script src="produkter.js"></script>
         <script src="js.js">    </script>
+
     </body>
 </div>
 

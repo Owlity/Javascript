@@ -111,7 +111,7 @@ body {
   border-radius: 4vh;
 }
 
-` .contact_me {
+.contact_me {
   display: flex;
   flex-direction: column;
   margin-left: 20vh;
@@ -179,7 +179,7 @@ h1 {
   width: 8rem;
 }
 
-.popup {
+.popup1 {
 
   display: none;
 
@@ -195,7 +195,7 @@ h1 {
 
 }
 
-#popupIMG {
+#popup1 IMG {
 
   max-width: 50%;
 
@@ -219,8 +219,8 @@ h1 {
 
 }
 
-.popup {
-  display: flex;
+.popup1 {
+
   flex-direction: column;
 
 }
@@ -258,23 +258,7 @@ h1 {
 
 
 
-<div id="popup" class="popup"><span class="close">&times;
 
-</span><img id="popupIMG" src="" alt="Forstørret bilde"></div>Legg også til dette før </body>: <script src="js/script.js"></script>Steg 2 – CSS til popup .popup {
-
-  display: none;
-
-  position: fixed;
-
-  inset: 0;
-
-  background-color: rgba(0, 0, 0, 0.8);
-
-  justify-content: center;
-
-  align-items: center;
-
-}
 
 #popupIMG {
 
@@ -300,21 +284,7 @@ h1 {
 
 }
 
-.popup {
 
-  display: none;
-
-  position: fixed;
-
-  inset: 0;
-
-  background-color: rgba(0, 0, 0, 0.8);
-
-  justify-content: center;
-
-  align-items: center;
-
-}
 
 #popupIMG {
 
@@ -339,3 +309,43 @@ h1 {
   cursor: pointer;
 
 }
+
+.popup { 
+
+    display: none; 
+
+ 
+
+    position: fixed; 
+
+    inset: 0; 
+
+ 
+
+    background-color: rgba(0, 0, 0, 0.7); 
+
+ 
+
+    justify-content: center; 
+
+    align-items: center; 
+
+} 
+
+ 
+
+.kurvInnhold { 
+
+    background-color: white; 
+
+    padding: 25px; 
+
+    width: 400px; 
+
+    max-width: 90%; 
+
+ 
+
+    border-radius: 10px; 
+
+} 
