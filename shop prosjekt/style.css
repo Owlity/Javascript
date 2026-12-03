@@ -231,23 +231,7 @@ h1 {
   padding: 2%
 }
 
-.kjopKnapp {
-  background-color: #e8bd72;
-  border: none;
-  color: rgb(0, 0, 0);
-  padding: 15px 32px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  margin: 4px 2px;
-  cursor: pointer;
-  border-radius: 4vh;
-  transition: 200ms;
-}
-.kjopKnapp:hover {
-  background-color: #b88429;
-}
+
 #produktContainer img {
   transition: 200ms;
 }
@@ -310,42 +294,174 @@ h1 {
 
 }
 
-.popup { 
+.popup {
 
-    display: none; 
+  display: none;
 
- 
 
-    position: fixed; 
 
-    inset: 0; 
+  position: fixed;
 
- 
+  inset: 0;
 
-    background-color: rgba(0, 0, 0, 0.7); 
 
- 
 
-    justify-content: center; 
+  background-color: rgba(0, 0, 0, 0.7);
 
-    align-items: center; 
 
-} 
 
- 
+  justify-content: center;
 
-.kurvInnhold { 
+  align-items: center;
 
-    background-color: white; 
+}
 
-    padding: 25px; 
 
-    width: 400px; 
 
-    max-width: 90%; 
+.kurvInnhold {
 
- 
+  background-color: white;
 
-    border-radius: 10px; 
+  padding: 25px;
 
-} 
+  width: 400px;
+
+  max-width: 90%;
+
+
+
+  border-radius: 10px;
+
+}
+
+@import url('https://fonts.googleapis.com/css?family=Source+Code+Pro:200,900');
+
+/* Dev.to og litt ki var brukt fro å lage ny knapp, alt handlekurv of popup funksjon er ikke involvert */
+
+:root {
+  --text-color: rgb(14, 14, 13);
+  --shadow-color: hsla(62, 40%, 52%, 0.4);
+  --btn-color: hsl(47, 82%, 52%);
+  --bg-color: #fcdd77;
+}
+
+
+
+button {
+  font-family: monospace;
+  position: relative;
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: 0 6px 0 hsl(51, 82%, 35%), var(--shadow-color) 2px 2px 22px;
+
+
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 30px;
+  color: var(--text-color);
+
+  background-color: var(--btn-color);
+  box-shadow: var(--shadow-color) 2px 2px 22px;
+  border-radius: 4px;
+  z-index: 0;
+  overflow: hidden;
+}
+
+button:focus {
+  outline-color: transparent;
+  box-shadow: 0 6px 0 hsl(51, 82%, 35%), var(--btn-color) 2px 2px 22px;
+}
+
+.right::after,
+button::after {
+  content: var(--content);
+  display: block;
+  position: absolute;
+  white-space: nowrap;
+  padding: 40px 40px;
+  pointer-events: none;
+}
+
+button:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 hsl(51, 82%, 35%), var(--shadow-color) 2px 2px 10px;
+}
+
+button::after {
+
+  font-weight: 200;
+  top: -30px;
+  left: -20px;
+}
+
+.right,
+.left {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+}
+
+.right {
+  left: 66%;
+}
+
+.left {
+  right: 66%;
+}
+
+.right::after {
+  top: -30px;
+  left: calc(-66% - 20px);
+
+  background-color: var(--bg-color);
+  color: transparent;
+  transition: transform .4s ease-out;
+  transform: translate(0, -90%) rotate(0deg)
+}
+
+button:hover .right::after {
+  transform: translate(0, -47%) rotate(0deg)
+}
+
+button .right:hover::after {
+  transform: translate(0, -50%) rotate(-7deg)
+}
+
+button .left:hover~.right::after {
+  transform: translate(0, -50%) rotate(7deg)
+}
+
+/* bubbles */
+button::before {
+  content: '';
+  pointer-events: none;
+  opacity: .6;
+  background:
+    radial-gradient(circle at 20% 35%, transparent 0, transparent 2px, var(--text-color) 3px, var(--text-color) 4px, transparent 4px),
+    radial-gradient(circle at 75% 44%, transparent 0, transparent 2px, var(--text-color) 3px, var(--text-color) 4px, transparent 4px),
+    radial-gradient(circle at 46% 52%, transparent 0, transparent 4px, var(--text-color) 5px, var(--text-color) 6px, transparent 6px);
+
+  width: 100%;
+  height: 300%;
+  top: 0;
+  left: 0;
+  position: absolute;
+  animation: bubbles 5s linear infinite both;
+}
+
+@keyframes bubbles {
+  from {
+    transform: translate();
+  }
+
+  to {
+    transform: translate(0, -66.666%);
+  }
+}
+
+/* LEO HJELPET MEG LAGE KNAPPEN
+ */

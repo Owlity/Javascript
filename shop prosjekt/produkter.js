@@ -1,7 +1,7 @@
 const produkter = [
     {
         id: 1,
-        navn: "Salat",
+        navn: "salat",
         pris: 40,
         bilde: "images/salat.jpg"
     },

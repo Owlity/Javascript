@@ -171,3 +171,54 @@ document.getElementById("kurvKnapp").addEventListener("click", (event) => {
 document.getElementById("lukkKurv").addEventListener("click", () => {
     kurvPopup.style.display = "none";
 });
+
+
+
+function visProdukter(liste) { 
+
+    container.innerHTML = ""; 
+
+    for (let produkt of liste) { 
+
+        container.innerHTML += ` 
+
+            <div class="produktkort"> 
+
+                <h2>${produkt.navn}</h2> 
+
+                <img class="ContIMG"  src="${produkt.bilde}"  alt="${produkt.navn}" 
+
+                > 
+
+                <p>${produkt.pris} kr</p> 
+
+            </div> 
+
+        `; 
+
+    } 
+
+} 
+
+const sokefelt = document.getElementById("sokefelt"); 
+sokefelt.addEventListener("input", () => { 
+
+ 
+
+    let sok = sokefelt.value.toLowerCase(); 
+
+ 
+
+    let resultat = produkter.filter(produkt => 
+
+        produkt.navn.toLowerCase().includes(sok) 
+
+    ); 
+
+ 
+
+    console.log(resultat); 
+
+ 
+
+});
