@@ -75,9 +75,7 @@ for (let produkt of produkter) {
 
 
 const popup = document.getElementById("popup");
-
 const popupIMG = document.getElementById("popupIMG");
-
 const close = document.querySelector(".close");
 
 document.querySelectorAll(".popuppp").forEach(img => {
@@ -156,69 +154,91 @@ function visHandlekurv() {
     for (let produkt of handlekurv) {
         total = total + produkt.pris;
     }
-
     document.getElementById("totalPris").textContent = "Totalt: " + total + " kr";
 }
-
 const kurvPopup = document.getElementById("kurvPopup");
-
 document.getElementById("kurvKnapp").addEventListener("click", (event) => {
     event.preventDefault();
     visHandlekurv();
     kurvPopup.style.display = "flex";
 });
-
 document.getElementById("lukkKurv").addEventListener("click", () => {
     kurvPopup.style.display = "none";
 });
-
-
-
 function visProdukter(liste) { 
-
     container.innerHTML = ""; 
-
     for (let produkt of liste) { 
-
         container.innerHTML += ` 
-
             <div class="produktkort"> 
-
                 <h2>${produkt.navn}</h2> 
-
                 <img class="ContIMG"  src="${produkt.bilde}"  alt="${produkt.navn}" 
-
                 > 
-
-                <p>${produkt.pris} kr</p> 
-
+                <p>${produkt.pris} kr</p>
             </div> 
-
         `; 
-
     } 
-
 } 
+function visProdukter(liste) {
 
-const sokefelt = document.getElementById("sokefelt"); 
-sokefelt.addEventListener("input", () => { 
+    container.innerHTML = "";
 
- 
+    for (let produkt of liste) {
 
-    let sok = sokefelt.value.toLowerCase(); 
+        container.innerHTML += `
+            <div class="produktkort">
 
- 
+                <h2>${produkt.navn}</h2>
 
-    let resultat = produkter.filter(produkt => 
+                <img
+                    class="ContIMG"
+                    src="${produkt.bilde}"
+                    alt="${produkt.navn}"
+                >
+                <p>${produkt.pris} kr</p>
+            </div>
+        `;
+    }
+}
 
-        produkt.navn.toLowerCase().includes(sok) 
 
-    ); 
+visProdukter(produkter);
+sokefelt.addEventListener("input", () => {
+    let sok = sokefelt.value.toLowerCase();
+    let resultat = produkter.filter(produkt =>
+        produkt.navn.toLowerCase().includes(sok)
+    );
+    if (resultat.length === 0) {
+        container.innerHTML = "<p>Ingen produkter funnet.</p>";
+    } else {
+        visProdukter(resultat);
+    }
+});
 
- 
+const filterKnapper = document.querySelectorAll(".filterKnapp");
+filterKnapper.forEach(knapp => {
 
-    console.log(resultat); 
+knapp.addEventListener("click", () => {
 
- 
+let kategori = knapp.dataset.kategori;
+
+if (kategori === "Alle") {
+
+visProdukter(produkter);
+
+}
+
+else {
+
+let filtrerteProdukter = produkter.filter(
+
+produkt => produkt.kategori === kategori
+
+);
+
+visProdukter(filtrerteProdukter);
+
+}
+
+});
 
 });
